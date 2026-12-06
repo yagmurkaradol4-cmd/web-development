@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altınkaşık Restoran | Kebap & Yöresel Lezzetler</title>
+<meta name="description" content="Altınkaşık Restoran: odun ateşinde kebaplar, yöresel lezzetler, rezervasyon ve iletişim.">
+<style>
+:root{--bg:#171210;--bg2:#211a16;--card:#2a211c;--gri:#9a948e;--yazi:#efe7de;--altin:#d4a63a;--kahve:#6b4430}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--yazi);font-family:Georgia,'Times New Roman',serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:normal;letter-spacing:.5px}
+section{padding:90px 6%}
+.baslik{text-align:center;margin-bottom:45px}
+.baslik h2{font-size:38px;color:var(--altin)}
+.baslik p{color:var(--gri);font-family:Arial,sans-serif;margin-top:6px}
+.baslik:after{content:"";display:block;width:70px;height:2px;background:var(--altin);margin:16px auto 0}
+
+/* Buğulu ve karartılmış arka plan */
+body::before{content:"";position:fixed;inset:0;z-index:-4;background:url("kapak.jpg") center/cover no-repeat;filter:blur(3px) brightness(.5);transform:scale(1.05)}
+body::after{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(rgba(20,10,5,.5),rgba(0,0,0,.65))}
+.bugu{position:fixed;inset:0;pointer-events:none;z-index:-2;overflow:hidden}
+.bugu span{position:absolute;bottom:-160px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.25),rgba(255,255,255,0) 70%);filter:blur(18px);animation:yuksel 12s linear infinite}
+.bugu span:nth-child(1){left:8%;animation-duration:11s}
+.bugu span:nth-child(2){left:28%;animation-duration:15s;animation-delay:-4s}
+.bugu span:nth-child(3){left:50%;animation-duration:13s;animation-delay:-7s}
+.bugu span:nth-child(4){left:70%;animation-duration:16s;animation-delay:-2s}
+.bugu span:nth-child(5){left:88%;animation-duration:12s;animation-delay:-9s}
+@keyframes yuksel{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:1}100%{transform:translateY(-120vh) scale(1.8);opacity:0}}
+
+/* Üst menü */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 6%;background:rgba(23,18,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,166,58,.2)}
+.logo{font-size:24px;color:var(--altin);font-style:italic}
+nav{display:flex;gap:26px;font-family:Arial,sans-serif;font-size:15px}
+nav a{color:var(--yazi);transition:.3s}
+nav a:hover{color:var(--altin)}
+#hamb{display:none;background:none;border:0;color:var(--altin);font-size:30px;cursor:pointer}
+
+/* Giriş */
+#anasayfa{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:110px}
+#anasayfa small{color:var(--altin);letter-spacing:6px;font-family:Arial,sans-serif;font-size:13px}
+#anasayfa h1{font-size:clamp(40px,8vw,84px);margin:14px 0;color:#fff}
+#anasayfa p{max-width:560px;margin:0 auto 32px;color:#d8cfc5}
+.btn{display:inline-block;padding:14px 32px;border-radius:40px;font-family:Arial,sans-serif;font-weight:bold;transition:.3s;margin:6px}
+.btn.dolu{background:var(--altin);color:#1a120c}
+.btn.dolu:hover{background:#f0c75a;transform:translateY(-3px)}
+.btn.bos{border:2px solid var(--altin);color:var(--altin)}
+.btn.bos:hover{background:var(--altin);color:#1a120c}
+
+/* Menü */
+#menu{background:rgba(33,26,22,.6)}
+.sekmeler{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:35px}
+.sekmeler button{background:transparent;border:1px solid var(--kahve);color:var(--yazi);padding:10px 22px;border-radius:30px;cursor:pointer;font-family:Arial,sans-serif;transition:.3s}
+.sekmeler button:hover,.sekmeler button.aktif{background:var(--altin);color:#1a120c;border-color:var(--altin)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;max-width:1200px;margin:auto}
+.yemek{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.05);transition:.35s}
+.yemek:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.5);border-color:var(--altin)}
+.foto{height:190px;display:flex;align-items:center;justify-content:center;font-size:64px;background:linear-gradient(135deg,var(--kahve),#3a2a22);position:relative}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yemek .ic{padding:18px 20px 22px}
+.yemek h3{font-size:21px;display:flex;justify-content:space-between;gap:10px}
+.fiyat{color:var(--altin);font-family:Arial,sans-serif;font-weight:bold;white-space:nowrap}
+.yemek p{color:var(--gri);font-family:Arial,sans-serif;font-size:14px;margin-top:8px}
+
+/* Blog */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;max-width:1100px;margin:auto}
+.yazi{background:var(--card);border-radius:18px;padding:28px;border-left:4px solid var(--altin)}
+.yazi small{color:var(--gri);font-family:Arial,sans-serif}
+.yazi h3{font-size:22px;margin:8px 0 12px;color:#fff}
+.yazi p{color:#cfc6bc;font-family:Arial,sans-serif;font-size:15px}
+.yazi .daha{display:none;margin-top:10px}
+.yazi.acik .daha{display:block}
+.yazi button{margin-top:14px;background:none;border:0;color:var(--altin);cursor:pointer;font-family:Arial,sans-serif;font-size:15px}
+
+/* İletişim */
+#iletisim{background:rgba(33,26,22,.6)}
+.iletisim-kap{display:grid;grid-template-columns:1fr 1fr;gap:35px;max-width:1150px;margin:auto}
+.bilgi-kart{background:var(--card);border-radius:18px;padding:30px;font-family:Arial,sans-serif}
+.bilgi-kart h3{font-family:Georgia,serif;color:var(--altin);font-size:24px;margin-bottom:16px}
+.bilgi-kart p{margin:10px 0}
+.bilgi-kart a:hover{color:var(--altin)}
+.sosyal{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.sosyal a{border:1px solid var(--kahve);padding:9px 18px;border-radius:30px;transition:.3s}
+.sosyal a:hover{background:var(--altin);color:#1a120c;border-color:var(--altin)}
+form{display:grid;gap:12px;margin-top:6px}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid var(--kahve);background:#1b1411;color:var(--yazi);font-family:Arial,sans-serif;font-size:15px}
+input:focus,textarea:focus{outline:2px solid var(--altin)}
+form button{border:0;cursor:pointer;font-size:16px}
+.harita{max-width:1150px;margin:35px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--kahve)}
+.harita iframe{width:100%;height:380px;border:0;filter:grayscale(.6) brightness(.85)}
+
+footer{text-align:center;padding:34px 6%;background:rgba(15,11,9,.9);color:var(--gri);font-family:Arial,sans-serif;font-size:14px}
+footer b{color:var(--altin);font-family:Georgia,serif;font-size:20px}
+
+#yukari{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--altin);color:#1a120c;border:0;font-size:22px;cursor:pointer;display:none;z-index:40}
+
+@media(max-width:820px){
+ section{padding:70px 5%}
+ #hamb{display:block}
+ nav{position:fixed;top:62px;left:0;right:0;flex-direction:column;gap:0;background:rgba(23,18,16,.97);max-height:0;overflow:hidden;transition:.4s}
+ nav.acik{max-height:420px;border-bottom:1px solid var(--kahve)}
+ nav a{padding:15px 6%;border-top:1px solid rgba(255,255,255,.05)}
+ .iletisim-kap{grid-template-columns:1fr}
+ .baslik h2{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="bugu"><span></span><span></span><span></span><span></span><span></span></div>
+
+<header>
+  <a href="#anasayfa" class="logo">Altınkaşık Restoran</a>
+  <button id="hamb" aria-label="Menüyü aç">☰</button>
+  <nav id="nav">
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#menu">Menü</a>
+    <a href="#blog">Blog</a>
+    <a href="#iletisim">İletişim</a>
+    <a href="#konum">Konum</a>
+  </nav>
+</header>
+
+<section id="anasayfa">
+  <div>
+    <small>ODUN ATEŞİNDE · GELENEKSEL · TAZE</small>
+    <h1>Altınkaşık Restoran</h1>
+    <p>Ustaların elinde, közün üzerinde pişen kebaplar ve yöresel lezzetler sizi bekliyor.</p>
+    <a href="#menu" class="btn dolu">Menüyü Gör</a>
+    <a href="https://wa.me/905551234567?text=Merhaba,%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" class="btn bos">Rezervasyon Yap</a>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="baslik"><h2>Menümüz</h2><p>Kategori seçin, lezzetleri keşfedin</p></div>
+  <div class="sekmeler" id="sekmeler"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section id="blog">
+  <div class="baslik"><h2>Blog</h2><p>Mutfağımızdan hikâyeler ve ipuçları</p></div>
+  <div class="blog-grid" id="blogGrid"></div>
+</section>
+
+<section id="iletisim">
+  <div class="baslik"><h2>İletişim</h2><p>Rezervasyon ve sorularınız için bize ulaşın</p></div>
+  <div class="iletisim-kap">
+    <div class="bilgi-kart">
+      <h3>Bize Ulaşın</h3>
+      <p>📍 Kahramanmaraş / Türkiye</p>
+      <p>📞 <a href="tel:+905551234567">+90 555 123 45 67</a></p>
+      <p>✉️ <a href="mailto:info@altinkasik.com">info@altinkasik.com</a></p>
+      <p>🕐 Her gün 11:00 – 23:00</p>
+      <div class="sosyal">
+        <a href="https://www.instagram.com/altinkasik" target="_blank" rel="noopener">📷 Instagram</a>
+        <a href="https://www.facebook.com/altinkasik" target="_blank" rel="noopener">📘 Facebook</a>
+        <a href="https://www.tiktok.com/@altinkasik" target="_blank" rel="noopener">🎵 TikTok</a>
+        <a href="https://wa.me/905551234567" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="bilgi-kart">
+      <h3>Mesaj Gönderin</h3>
+      <form id="form">
+        <input id="ad" placeholder="Adınız" required>
+        <input id="tel" placeholder="Telefon" required>
+        <textarea id="mesaj" rows="4" placeholder="Mesajınız / rezervasyon talebiniz (tarih, saat, kişi sayısı)" required></textarea>
+        <button class="btn dolu" type="submit">WhatsApp ile Gönder</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="konum" style="padding-top:0">
+  <div class="baslik"><h2>Konum</h2><p>Sizi aramızda görmek isteriz</p></div>
+  <div class="harita">
+    <iframe title="Harita" loading="lazy" src="https://www.google.com/maps?q=Kahramanmaraş&output=embed"></iframe>
+  </div>
+  <p style="text-align:center;margin-top:20px"><a class="btn bos" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kahramanmaraş">Yol Tarifi Al</a></p>
+</section>
+
+<footer>
+  <b>Altınkaşık Restoran</b><br>
+  © <span id="yil"></span> Tüm hakları saklıdır.
+</footer>
+<button id="yukari" aria-label="Yukarı">↑</button>
+
+<script>
+/* ====== BURAYI KENDİNİZE GÖRE DÜZENLEYİN ====== */
+const TEL = "905551234567"; // WhatsApp numarası (başında + olmadan)
+
+// img: fotoğraf dosya adı (index.html ile aynı yere yüklenecek). Yoksa emoji görünür.
+const yemekler = [
+ {ad:"Adana Kebap",kat:"Kebaplar",fiyat:380,aciklama:"Acılı kıyma, közde pişirilmiş, lavaş ve közlenmiş sebze ile.",img:"adana.jpg",e:"🍢"},
+ {ad:"Urfa Kebap",kat:"Kebaplar",fiyat:380,aciklama:"Acısız, yumuşak kıyma kebabı.",img:"urfa.jpg",e:"🍢"},
+ {ad:"Kuşbaşı Kebap",kat:"Kebaplar",fiyat:420,aciklama:"Seçme dana kuşbaşı, odun ateşinde.",img:"kusbasi.jpg",e:"🥩"},
+ {ad:"Karışık Izgara",kat:"Kebaplar",fiyat:650,aciklama:"Kebap, pirzola, kanat ve et çeşitleri.",img:"karisik.jpg",e:"🍖"},
+ {ad:"Beyti Sarma",kat:"Kebaplar",fiyat:460,aciklama:"Lavaşa sarılı kebap, yoğurt ve tereyağlı sos.",img:"beyti.jpg",e:"🌯"},
+ {ad:"Lahmacun",kat:"Pide & Lahmacun",fiyat:120,aciklama:"İnce hamur, özel iç harç.",img:"lahmacun.jpg",e:"🫓"},
+ {ad:"Kuşbaşılı Pide",kat:"Pide & Lahmacun",fiyat:290,aciklama:"Taş fırında, bol etli.",img:"pide.jpg",e:"🥙"},
+ {ad:"Çiğ Köfte",kat:"Başlangıçlar",fiyat:140,aciklama:"Geleneksel tarif, marul ve limonla.",img:"cigkofte.jpg",e:"🥗"},
+ {ad:"Mercimek Çorbası",kat:"Başlangıçlar",fiyat:90,aciklama:"Günlük taze, limon ile.",img:"corba.jpg",e:"🍲"},
+ {ad:"Maraş Dondurması",kat:"Tatlılar",fiyat:150,aciklama:"Keçi sütü ve salepli, dövme usulü.",img:"dondurma.jpg",e:"🍦"},
+ {ad:"Künefe",kat:"Tatlılar",fiyat:180,aciklama:"Sıcak servis, bol peynirli, fıstıklı.",img:"kunefe.jpg",e:"🍯"},
+ {ad:"Ayran",kat:"İçecekler",fiyat:40,aciklama:"Bol köpüklü, soğuk.",img:"ayran.jpg",e:"🥛"},
+ {ad:"Şalgam",kat:"İçecekler",fiyat:45,aciklama:"Acılı ya da acısız.",img:"salgam.jpg",e:"🥤"},
+ {ad:"Türk Çayı",kat:"İçecekler",fiyat:20,aciklama:"Tavşankanı demli.",img:"cay.jpg",e:"🍵"}
+];
+
+const yazilar = [
+ {baslik:"Közde pişirmenin sırrı",tarih:"12 Ocak 2026",ozet:"Neden odun kömürü ve doğru ateş kebabın tadını belirler?",devam:"Kebap, ateşin sakinleştiği anda pişer. Alevli ateşte et dışarıdan yanar, içi çiğ kalır. Biz közün beyaz kül tuttuğu ana kadar bekler, sonra şişleri yerleştiririz."},
+ {baslik:"Adana mı Urfa mı?",tarih:"28 Şubat 2026",ozet:"İki ünlü kebabın farkını bir arada anlatıyoruz.",devam:"Adana acılı ve yağlı, Urfa ise acısız ve daha yumuşaktır. İkisi de kuyruk yağı ve kıyma ile hazırlanır. Tercih tamamen damak zevkine kalmış."},
+ {baslik:"Yanında ne içilir?",tarih:"15 Mart 2026",ozet:"Kebabın en iyi eşlikçileri: ayran, şalgam ve çay.",devam:"Yağlı etin yanında asidik ve soğuk içecekler dengeyi kurar. Şalgam ve ayran bu yüzden vazgeçilmezdir. Yemek sonrası demli bir çay ise sofranın kapanışıdır."}
+];
+/* ============================================== */
+
+const $ = s => document.querySelector(s);
+const kategoriler = ["Tümü", ...new Set(yemekler.map(y => y.kat))];
+
+function menuCiz(kat){
+  $("#menuGrid").innerHTML = yemekler.filter(y => kat==="Tümü" || y.kat===kat).map(y => `
+    <article class="yemek">
+      <div class="foto">${y.e}<img src="${y.img}" alt="${y.ad}" loading="lazy" onerror="this.remove()"></div>
+      <div class="ic"><h3>${y.ad}<span class="fiyat">${y.fiyat} ₺</span></h3><p>${y.aciklama}</p></div>
+    </article>`).join("");
+}
+$("#sekmeler").innerHTML = kategoriler.map((k,i) => `<button class="${i===0?'aktif':''}">${k}</button>`).join("");
+$("#sekmeler").addEventListener("click", e => {
+  if(e.target.tagName!=="BUTTON") return;
+  document.querySelectorAll("#sekmeler button").forEach(b => b.classList.remove("aktif"));
+  e.target.classList.add("aktif");
+  menuCiz(e.target.textContent);
+});
+menuCiz("Tümü");
+
+$("#blogGrid").innerHTML = yazilar.map(y => `
+  <article class="yazi"><small>${y.tarih}</small><h3>${y.baslik}</h3>
+  <p>${y.ozet}</p><p class="daha">${y.devam}</p><button>Devamını oku →</button></article>`).join("");
+$("#blogGrid").addEventListener("click", e => {
+  if(e.target.tagName!=="BUTTON") return;
+  const k = e.target.closest(".yazi");
+  k.classList.toggle("acik");
+  e.target.textContent = k.classList.contains("acik") ? "Kapat ↑" : "Devamını oku →";
+});
+
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = `Merhaba, ben ${$("#ad").value} (${$("#tel").value}). ${$("#mesaj").value}`;
+  window.open(`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`, "_blank");
+});
+
+$("#hamb").onclick = () => $("#nav").classList.toggle("acik");
+document.querySelectorAll("#nav a").forEach(a => a.onclick = () => $("#nav").classList.remove("acik"));
+$("#yukari").onclick = () => scrollTo({top:0,behavior:"smooth"});
+addEventListener("scroll", () => $("#yukari").style.display = scrollY>500 ? "block" : "none");
+$("#yil").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
